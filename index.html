@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Desi Delivery Kalesh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div><b>🛵 DESI DELIVERY KALESH</b><small>6-player online scooter showdown</small></div><div id="status">Connecting…</div></div>
+<main>
+<section id="lobby" class="panel">
+  <h1>अपनी डिलीवरी गैंग बनाओ!</h1>
+  <p>Room बनाएं या दोस्त का Room Code डालकर जुड़ें। एक Room में अधिकतम 6 खिलाड़ी।</p>
+  <input id="name" maxlength="14" placeholder="आपका नाम" value="Rider">
+  <div class="actions"><button id="create">➕ Create Room</button></div>
+  <div class="join"><input id="code" maxlength="4" placeholder="ROOM CODE"><button id="join">Join Room</button></div>
+  <p id="error"></p>
+  <div class="how"><b>कैसे खेलें?</b><br>WASD / Arrow Keys से स्कूटर चलाएं। पीला Parcel उठाकर डिलीवरी पॉइंट तक पहुंचें। अभी इस शुरुआती वर्जन में Parcel छूते ही डिलीवरी स्कोर मिलता है।</div>
+</section>
+<section id="game" hidden>
+  <div class="hud"><span>ROOM: <b id="roomCode"></b></span><span>खिलाड़ी: <b id="players">0/6</b></span><span>आपका स्कोर: <b id="score">0</b></span><button id="copy">Copy Invite Code</button></div>
+  <canvas id="world" width="800" height="520"></canvas>
+  <div class="controls"><span>⌨️ WASD / Arrow Keys</span><span>📦 Parcel उठाकर पॉइंट बनाएं</span></div>
+  <div class="mobile">
+    <button data-key="up">▲</button><div><button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button></div>
+  </div>
+</section>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="game.js"></script>
+</body></html>
